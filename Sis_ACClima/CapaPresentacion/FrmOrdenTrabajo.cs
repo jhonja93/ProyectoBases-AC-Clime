@@ -1,105 +1,62 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using CapaNegocio;
 
 namespace CapaPresentacion
 {
-    public partial class FrmOrdenTrabajo : Form
+    /// <summary>Listado de órdenes de trabajo. Nuevo/Editar abren el detalle de la orden.</summary>
+    public class FrmOrdenTrabajo : FrmCatalogo
     {
-        public FrmOrdenTrabajo()
+        public FrmOrdenTrabajo() : base("Órdenes de trabajo", "Placa", "Estado")
         {
-            InitializeComponent();
-        }
+            btnEditar.Text = "Abrir";
+            txtBuscar.Visible = false;
+            ComboBox cbEstado = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 220, Visible = false };
+            cbEstado.Items.AddRange(NOrdenTrabajo.Estados);
+            cbEstado.SelectedIndex = 0;
+            txtBuscar.Parent.Controls.Add(cbEstado);
+            txtBuscar.Parent.Controls.SetChildIndex(cbEstado, txtBuscar.Parent.Controls.GetChildIndex(txtBuscar) + 1);
 
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label5_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtRestante_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnCancelar_Click(object sender, EventArgs e)
-        {
-            this.Close();
-            
-        }
-
-        private void txtTotalAPagar_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            string str = this.txtTotalAPagar.Text + e.KeyChar;
-            e.Handled = !KeyEnteredIsValid(str) && !char.IsControl(e.KeyChar);
-        }
-
-        private void txtAdelanto_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            string str = this.txtAdelanto.Text + e.KeyChar;
-            e.Handled = !KeyEnteredIsValid(str) && !char.IsControl(e.KeyChar);
-        }
-
-        private void txtAdelanto_Leave(object sender, EventArgs e)
-        {
-            try
+            // Buscar por estado usa una lista en lugar de texto libre.
+            cbCriterio.SelectedIndexChanged += (s, e) =>
             {
-                if(Convert.ToDouble(this.txtTotalAPagar.Text)>=Convert.ToDouble(this.txtAdelanto.Text))
-             
-                    this.txtRestante.Text = Convert.ToString(Convert.ToDouble(this.txtTotalAPagar.Text) - Convert.ToDouble(this.txtAdelanto.Text));
-            }
-            catch {}
-            
-
+                bool porEstado = cbCriterio.Text == "Estado";
+                cbEstado.Visible = porEstado;
+                txtBuscar.Visible = !porEstado;
+                txtBuscar.Text = porEstado ? cbEstado.Text : "";
+            };
+            cbEstado.SelectedIndexChanged += (s, e) => { txtBuscar.Text = cbEstado.Text; Refrescar(); };
+            txtBuscar.Visible = true;
         }
-        private bool KeyEnteredIsValid(string key)
+
+        protected override DataTable Mostrar() => NOrdenTrabajo.Mostrar();
+
+        protected override DataTable Buscar(string criterio, string texto) =>
+            criterio == "Estado" ? NOrdenTrabajo.BuscarEstado(texto) : NOrdenTrabajo.BuscarPlaca(texto.ToUpperInvariant());
+
+        protected override void ConfigurarColumnas(DataGridView g) => Ui.Columnas(g, new Dictionary<string, string>
         {
-            Regex regex;
-            regex = new Regex(@"^(\d+|(\d+))(\,\d{0,2})?$");
-            return regex.IsMatch(key);
-        }
-        private void FrmOrdenTrabajo_Load(object sender, EventArgs e)
+            ["id_ordenTrabajo"] = "Orden", ["estado"] = "Estado", ["fecha_in"] = "Ingreso", ["fecha_out"] = "Entrega",
+            ["placa_veh1"] = "Placa", ["cliente"] = "Cliente", ["descripcion"] = "Descripción",
+            ["costo"] = "Costo", ["saldo"] = "Saldo",
+        }, "costo", "saldo");
+
+        protected override bool Nuevo()
         {
-
+            using (FrmDetalleOrden f = new FrmDetalleOrden(null, null)) f.ShowDialog(this);
+            return true;
         }
 
-        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        protected override bool Editar(DataRow fila)
         {
-            if (this.dateTimePicker1.Value.CompareTo(DateTime.Now)<0) {
-                this.dateTimePicker1.Value = DateTime.Now;
-            }
+            using (FrmDetalleOrden f = new FrmDetalleOrden((string)fila["id_ordenTrabajo"], null)) f.ShowDialog(this);
+            return true;
         }
 
-        private void groupBox6_Enter(object sender, EventArgs e)
-        {
+        protected override string Eliminar(DataRow fila) => NOrdenTrabajo.Eliminar((string)fila["id_ordenTrabajo"]);
 
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
+        protected override string Describir(DataRow fila) =>
+            "la orden " + fila["id_ordenTrabajo"] + " (los repuestos vuelven al stock y se borran sus facturas)";
     }
 }

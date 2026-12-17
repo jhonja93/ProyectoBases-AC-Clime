@@ -1,41 +1,54 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MySql.Data.MySqlClient;
+using System.IO;
+using System.Text.Json;
+using Microsoft.Data.SqlClient;
 
 namespace CapaDatos
 {
+    /// <summary>
+    /// Cadena de conexión a SQL Server.
+    ///
+    /// Se toma, en este orden, de:
+    ///   1. la variable de entorno AC_CLIMA_CONEXION;
+    ///   2. appsettings.local.json (no se sube al repositorio);
+    ///   3. appsettings.json;
+    ///   4. un valor por defecto: SQL Server Express local.
+    /// </summary>
     public class Conexion
     {
-        //public static String Cn = "Data Source=DNZ\\SQLDEVELOPER; Initial Catalog=acClimaDB; Integrated Security=True";
-        public static String conexion = "Data Source=JHON-PC\\SQL2014; Initial Catalog=acClimaDB; Integrated Security=True";
+        public const string PorDefecto =
+            @"Server=localhost\SQLEXPRESS;Database=acClimaDB;Integrated Security=true;TrustServerCertificate=true";
 
-        //public static string conexion = "server=10.0.10.1;uid=grupo6;"+"pwd=grupo6;database=grupo6;";
+        private static string _conexion;
 
-        //public string ProbarConexion()
-        //{
-        //    string rpta = "";
-        //    MySqlConnection MySQLcon = new MySqlConnection();
-        //    try
-        //    {
-        //        //abrir conexion
-        //        MySQLcon.ConnectionString = Conexion.conexion;
-        //        MySQLcon.Open();
-        //    }
-        //    catch (MySql.Data.MySqlClient.MySqlException ex)
-        //    {
-        //        rpta = ex.Message;
-        //    }
-        //    finally
-        //    {
-        //        if (MySQLcon.State == ConnectionState.Open) MySQLcon.Close();
-        //    }
-        //    return rpta;
-        //}
+        public static string conexion
+        {
+            get { return _conexion ?? (_conexion = Cargar()); }
+            set { _conexion = value; }
+        }
+
+        private static string Cargar()
+        {
+            string variable = Environment.GetEnvironmentVariable("AC_CLIMA_CONEXION");
+            if (!string.IsNullOrWhiteSpace(variable)) return variable;
+
+            foreach (string archivo in new[] { "appsettings.local.json", "appsettings.json" })
+            {
+                string ruta = Path.Combine(AppContext.BaseDirectory, archivo);
+                if (!File.Exists(ruta)) continue;
+                using (JsonDocument json = JsonDocument.Parse(File.ReadAllText(ruta)))
+                {
+                    if (json.RootElement.TryGetProperty("ConnectionStrings", out JsonElement cadenas)
+                        && cadenas.TryGetProperty("acClimaDB", out JsonElement valor)
+                        && !string.IsNullOrWhiteSpace(valor.GetString()))
+                    {
+                        return valor.GetString();
+                    }
+                }
+            }
+            return PorDefecto;
+        }
 
         public string ProbarConexion()
         {
@@ -43,7 +56,6 @@ namespace CapaDatos
             SqlConnection SqlCon = new SqlConnection();
             try
             {
-                //abrir conexion
                 SqlCon.ConnectionString = Conexion.conexion;
                 SqlCon.Open();
             }
@@ -57,6 +69,5 @@ namespace CapaDatos
             }
             return rpta;
         }
-        
     }
 }

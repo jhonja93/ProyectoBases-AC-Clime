@@ -5,8 +5,8 @@ using System.Text;
 using System.Threading.Tasks;
 
 using System.Data;
-using System.Data.SqlClient;
-//using MySql.Data.MySqlClient;
+using Microsoft.Data.SqlClient;
+//using Microsoft.Data.SqlClient;
 
 
 namespace CapaDatos
@@ -109,15 +109,15 @@ namespace CapaDatos
         public string Insertar(DCliente Cliente)
         {
             string respuesta = "";
-            SqlConnection MySqlCon = new SqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //Codigo
-                MySqlCon.ConnectionString = Conexion.conexion;
-                MySqlCon.Open(); //Abrimos conexion con Sql
+                SqlCon.ConnectionString = Conexion.conexion;
+                SqlCon.Open(); //Abrimos conexion con Sql
                 //Establecer comando
                 SqlCommand SqlCmd = new SqlCommand();
-                SqlCmd.Connection = MySqlCon;
+                SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spinsertar_cliente";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
@@ -204,7 +204,7 @@ namespace CapaDatos
             }
             finally 
             {
-                if (MySqlCon.State == ConnectionState.Open) MySqlCon.Close();
+                if (SqlCon.State == ConnectionState.Open) SqlCon.Close();
             }
             return respuesta;
         }
@@ -213,15 +213,15 @@ namespace CapaDatos
         public string Editar(DCliente Cliente)
         {
             string respuesta = "";
-            SqlConnection MySqlCon = new SqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //Codigo
-                MySqlCon.ConnectionString = Conexion.conexion;
-                MySqlCon.Open(); //Abrimos conexion con Sql
+                SqlCon.ConnectionString = Conexion.conexion;
+                SqlCon.Open(); //Abrimos conexion con Sql
                 //Establecer comando
                 SqlCommand SqlCmd = new SqlCommand();
-                SqlCmd.Connection = MySqlCon;
+                SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speditar_cliente";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
@@ -308,7 +308,7 @@ namespace CapaDatos
             }
             finally
             {
-                if (MySqlCon.State == ConnectionState.Open) MySqlCon.Close();
+                if (SqlCon.State == ConnectionState.Open) SqlCon.Close();
             }
             return respuesta;
         }
@@ -317,15 +317,15 @@ namespace CapaDatos
         public string Eliminar(DCliente Cliente)
         {
             string respuesta = "";
-            SqlConnection MySqlCon = new SqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //Codigo
-                MySqlCon.ConnectionString = Conexion.conexion;
-                MySqlCon.Open(); //Abrimos conexion con Sql
+                SqlCon.ConnectionString = Conexion.conexion;
+                SqlCon.Open(); //Abrimos conexion con Sql
                 //Establecer comando
                 SqlCommand SqlCmd = new SqlCommand();
-                SqlCmd.Connection = MySqlCon;
+                SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speliminar_cliente";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
@@ -348,7 +348,7 @@ namespace CapaDatos
             }
             finally
             {
-                if (MySqlCon.State == ConnectionState.Open) MySqlCon.Close();
+                if (SqlCon.State == ConnectionState.Open) SqlCon.Close();
             }
             return respuesta;
         }
@@ -357,12 +357,12 @@ namespace CapaDatos
         public DataTable Mostrar() 
         {
             DataTable DtResultado = new DataTable("cliente");
-            SqlConnection MySqlCon = new SqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
-                MySqlCon.ConnectionString = Conexion.conexion;
+                SqlCon.ConnectionString = Conexion.conexion;
                 SqlCommand SqlCmd = new SqlCommand();
-                SqlCmd.Connection = MySqlCon;
+                SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spmostrar_cliente";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
@@ -380,12 +380,12 @@ namespace CapaDatos
         public DataTable BuscarNombre(DCliente Cliente) 
         {
             DataTable DtResultado = new DataTable("cliente");
-            SqlConnection MySqlCon = new SqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
-                MySqlCon.ConnectionString = Conexion.conexion;
+                SqlCon.ConnectionString = Conexion.conexion;
                 SqlCommand SqlCmd = new SqlCommand();
-                SqlCmd.Connection = MySqlCon;
+                SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_cliente_nombre";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
@@ -410,12 +410,12 @@ namespace CapaDatos
         public DataTable BuscarApellido(DCliente Cliente)
         {
             DataTable DtResultado = new DataTable("cliente");
-            SqlConnection MySqlCon = new SqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
-                MySqlCon.ConnectionString = Conexion.conexion;
+                SqlCon.ConnectionString = Conexion.conexion;
                 SqlCommand SqlCmd = new SqlCommand();
-                SqlCmd.Connection = MySqlCon;
+                SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_cliente_apellidos";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
@@ -440,12 +440,12 @@ namespace CapaDatos
         public DataTable BuscarNumeroDocumento(DCliente Cliente)
         {
             DataTable DtResultado = new DataTable("cliente");
-            SqlConnection MySqlCon = new SqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
-                MySqlCon.ConnectionString = Conexion.conexion;
+                SqlCon.ConnectionString = Conexion.conexion;
                 SqlCommand SqlCmd = new SqlCommand();
-                SqlCmd.Connection = MySqlCon;
+                SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_cliente";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 

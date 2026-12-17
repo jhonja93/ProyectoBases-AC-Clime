@@ -58,7 +58,7 @@ namespace CapaNegocio
         {
             DProveedor Obj = new DProveedor();
             Obj.TextoBuscar = textobuscar;
-            return Obj.BuscarResponsable(Obj);
+            return Obj.BuscarNombre(Obj);
         }
 
         //Método BuscarNum_Documento que llama al método BuscarResponsable

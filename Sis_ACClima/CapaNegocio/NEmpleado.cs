@@ -13,9 +13,10 @@ namespace CapaNegocio
     {
         //Método Insertar que llama al método Insertar de la clase DEmpleado
         //de la CapaDatos
-        public static string Insertar(string nombre, string apellido, string telefono, string direccion)
+        public static string Insertar(string cedula, string nombre, string apellido, string telefono, string direccion)
         {
             DEmpleado Obj = new DEmpleado();
+            Obj.CedulaEmpl = cedula;
             Obj.Nombre = nombre;
             Obj.Apellido = apellido;
             Obj.Telefono = telefono;

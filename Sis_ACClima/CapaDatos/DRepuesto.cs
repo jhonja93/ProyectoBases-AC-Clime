@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using System.Data;
-using MySql.Data.MySqlClient;
+using Microsoft.Data.SqlClient;
 
 
 namespace CapaDatos
@@ -88,7 +88,7 @@ namespace CapaDatos
         //metodo insertar repuesto
         public string Insertar(DRepuesto Repuesto) {
             string rpta = "";
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //codigo
@@ -96,53 +96,53 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //Establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spinsertar_repuesto";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParIdRepuesto = new MySqlParameter();
+                SqlParameter ParIdRepuesto = new SqlParameter();
                 ParIdRepuesto.ParameterName = "@idrepuesto";
-                ParIdRepuesto.MySqlDbType = MySqlDbType.Int32;
+                ParIdRepuesto.SqlDbType = SqlDbType.Int;
                 ParIdRepuesto.Direction = ParameterDirection.Output;//porque es un parametro de salida
                 SqlCmd.Parameters.Add(ParIdRepuesto);
 
-                MySqlParameter Parnombre = new MySqlParameter();
+                SqlParameter Parnombre = new SqlParameter();
                 Parnombre.ParameterName = "@nombre";
-                Parnombre.MySqlDbType = MySqlDbType.VarChar;
+                Parnombre.SqlDbType = SqlDbType.VarChar;
                 Parnombre.Size = 25;
                 Parnombre.Value = Repuesto.Nombre;
                 SqlCmd.Parameters.Add(Parnombre);
 
-                MySqlParameter Parmarca = new MySqlParameter();
+                SqlParameter Parmarca = new SqlParameter();
                 Parmarca.ParameterName = "@marca";
-                Parmarca.MySqlDbType = MySqlDbType.VarChar;
+                Parmarca.SqlDbType = SqlDbType.VarChar;
                 Parmarca.Size = 25;
                 Parmarca.Value = Repuesto.Marca;
                 SqlCmd.Parameters.Add(Parmarca);
 
-                MySqlParameter ParDescripcion = new MySqlParameter();
+                SqlParameter ParDescripcion = new SqlParameter();
                 ParDescripcion.ParameterName = "@descripcion";
-                ParDescripcion.MySqlDbType = MySqlDbType.VarChar;
+                ParDescripcion.SqlDbType = SqlDbType.VarChar;
                 ParDescripcion.Size = 256;
                 ParDescripcion.Value = Repuesto.Descripcion;
                 SqlCmd.Parameters.Add(ParDescripcion);
 
-                MySqlParameter ParPrecioVenta = new MySqlParameter();
+                SqlParameter ParPrecioVenta = new SqlParameter();
                 ParPrecioVenta.ParameterName = "@precio_venta";
-                ParPrecioVenta.MySqlDbType = MySqlDbType.Float;
+                ParPrecioVenta.SqlDbType = SqlDbType.Money;
                 ParPrecioVenta.Value = Repuesto.PrecioVenta;
                 SqlCmd.Parameters.Add(ParPrecioVenta);
 
-                MySqlParameter ParStockInicial = new MySqlParameter();
+                SqlParameter ParStockInicial = new SqlParameter();
                 ParStockInicial.ParameterName = "@stock_inicial";
-                ParStockInicial.MySqlDbType = MySqlDbType.Int32;
+                ParStockInicial.SqlDbType = SqlDbType.Int;
                 ParStockInicial.Value = Repuesto.StockInicial;
                 SqlCmd.Parameters.Add(ParStockInicial);
 
-                MySqlParameter ParStockActual = new MySqlParameter();
+                SqlParameter ParStockActual = new SqlParameter();
                 ParStockActual.ParameterName = "@stock_actual";
-                ParStockActual.MySqlDbType = MySqlDbType.Int32;
+                ParStockActual.SqlDbType = SqlDbType.Int;
                 ParStockActual.Value = Repuesto.StockActual;
                 SqlCmd.Parameters.Add(ParStockActual);
 
@@ -165,7 +165,7 @@ namespace CapaDatos
         //metodo editar repuesto
         public string Editar(DRepuesto Repuesto) {
             string rpta = "";
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //codigo
@@ -173,53 +173,53 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //Establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speditar_repuesto";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParIdRepuesto = new MySqlParameter();
+                SqlParameter ParIdRepuesto = new SqlParameter();
                 ParIdRepuesto.ParameterName = "@idrepuesto";
-                ParIdRepuesto.MySqlDbType = MySqlDbType.Int32;
+                ParIdRepuesto.SqlDbType = SqlDbType.Int;
                 ParIdRepuesto.Value = Repuesto.Idrepuesto;
                 SqlCmd.Parameters.Add(ParIdRepuesto);
 
-                MySqlParameter Parnombre = new MySqlParameter();
+                SqlParameter Parnombre = new SqlParameter();
                 Parnombre.ParameterName = "@nombre";
-                Parnombre.MySqlDbType = MySqlDbType.VarChar;
+                Parnombre.SqlDbType = SqlDbType.VarChar;
                 Parnombre.Size = 20;
                 Parnombre.Value = Repuesto.Nombre;
                 SqlCmd.Parameters.Add(Parnombre);
 
-                MySqlParameter Parmarca = new MySqlParameter();
+                SqlParameter Parmarca = new SqlParameter();
                 Parmarca.ParameterName = "@marca";
-                Parmarca.MySqlDbType = MySqlDbType.VarChar;
+                Parmarca.SqlDbType = SqlDbType.VarChar;
                 Parmarca.Size = 20;
                 Parmarca.Value = Repuesto.Marca;
                 SqlCmd.Parameters.Add(Parmarca);
 
-                MySqlParameter ParDescripcion = new MySqlParameter();
+                SqlParameter ParDescripcion = new SqlParameter();
                 ParDescripcion.ParameterName = "@descripcion";
-                ParDescripcion.MySqlDbType = MySqlDbType.VarChar;
+                ParDescripcion.SqlDbType = SqlDbType.VarChar;
                 ParDescripcion.Size = 256;
                 ParDescripcion.Value = Repuesto.Descripcion;
                 SqlCmd.Parameters.Add(ParDescripcion);
 
-                MySqlParameter ParPrecioVenta = new MySqlParameter();
+                SqlParameter ParPrecioVenta = new SqlParameter();
                 ParPrecioVenta.ParameterName = "@precio_venta";
-                ParPrecioVenta.MySqlDbType = MySqlDbType.Float;
+                ParPrecioVenta.SqlDbType = SqlDbType.Money;
                 ParPrecioVenta.Value = Repuesto.PrecioVenta;
                 SqlCmd.Parameters.Add(ParPrecioVenta);
 
-                MySqlParameter ParStockInicial = new MySqlParameter();
+                SqlParameter ParStockInicial = new SqlParameter();
                 ParStockInicial.ParameterName = "@stock_inicial";
-                ParStockInicial.MySqlDbType = MySqlDbType.Int32;
+                ParStockInicial.SqlDbType = SqlDbType.Int;
                 ParStockInicial.Value = Repuesto.StockInicial;
                 SqlCmd.Parameters.Add(ParStockInicial);
 
-                MySqlParameter ParStockActual = new MySqlParameter();
+                SqlParameter ParStockActual = new SqlParameter();
                 ParStockActual.ParameterName = "@stock_actual";
-                ParStockActual.MySqlDbType = MySqlDbType.Int32;
+                ParStockActual.SqlDbType = SqlDbType.Int;
                 ParStockActual.Value = Repuesto.StockActual;
                 SqlCmd.Parameters.Add(ParStockActual);
 
@@ -242,7 +242,7 @@ namespace CapaDatos
         //metodo Eliminar
         public string Eliminar(DRepuesto Repuesto) {
             string rpta = "";
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //codigo
@@ -250,14 +250,14 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //Establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speliminar_repuesto";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParIdRepuesto = new MySqlParameter();
+                SqlParameter ParIdRepuesto = new SqlParameter();
                 ParIdRepuesto.ParameterName = "@idrepuesto";
-                ParIdRepuesto.MySqlDbType = MySqlDbType.Int32;
+                ParIdRepuesto.SqlDbType = SqlDbType.Int;
                 ParIdRepuesto.Value = Repuesto.Idrepuesto;
                 SqlCmd.Parameters.Add(ParIdRepuesto);
 
@@ -279,16 +279,16 @@ namespace CapaDatos
         //metodo mostrar repuestos
         public DataTable Mostrar() {
             DataTable DtResultado = new DataTable("repuesto");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spmostrar_repuesto";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -300,23 +300,23 @@ namespace CapaDatos
         public DataTable BuscarNombre(DRepuesto Repuesto) 
         {
             DataTable DtResultado = new DataTable("repuesto");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_repuesto_nombre";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Repuesto.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -327,23 +327,23 @@ namespace CapaDatos
         public DataTable BuscarMarca(DRepuesto Repuesto)
         {
             DataTable DtResultado = new DataTable("repuesto");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_repuesto_marca";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Repuesto.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }

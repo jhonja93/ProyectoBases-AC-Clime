@@ -1,86 +1,51 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using CapaNegocio;
 
 namespace CapaPresentacion
 {
-    public partial class FrmEmpleado : Form
+    /// <summary>Catálogo de empleados (técnicos del taller).</summary>
+    public class FrmEmpleado : FrmCatalogo
     {
-        public FrmEmpleado()
+        public FrmEmpleado() : base("Empleados", "Apellido", "Nombre", "Cédula") { }
+
+        protected override DataTable Mostrar() => NEmpleado.Mostrar();
+
+        protected override DataTable Buscar(string criterio, string texto) => criterio switch
         {
-            InitializeComponent();
-            this.MaximizeBox = false;
-        }
+            "Nombre" => NEmpleado.BuscarNombre(texto),
+            "Cédula" => NEmpleado.BuscarCedula(texto),
+            _ => NEmpleado.BuscarApellido(texto),
+        };
 
-        private void btn_emp_nuevo_Click(object sender, EventArgs e) // boton Agregar Empleado
+        protected override void ConfigurarColumnas(DataGridView g) => Ui.Columnas(g, new Dictionary<string, string>
         {
-            FrmMantenimientoEmpleado reg_empleado = new FrmMantenimientoEmpleado();
-            reg_empleado.ShowDialog();
-        }
+            ["cedula_empl"] = "Cédula", ["apellido_empl"] = "Apellido", ["nombre_empl"] = "Nombre",
+            ["telefono_empl"] = "Teléfono", ["direccion_empl"] = "Dirección",
+        });
 
-        private void btn_emp_modificar_Click(object sender, EventArgs e) // boton Editar Empleado
+        protected override bool Nuevo() => Abrir(null);
+        protected override bool Editar(DataRow fila) => Abrir(fila);
+        protected override string Eliminar(DataRow fila) => NEmpleado.Eliminar((string)fila["cedula_empl"]);
+        protected override string Describir(DataRow fila) =>
+            "al empleado " + fila["nombre_empl"] + " " + fila["apellido_empl"];
+
+        private bool Abrir(DataRow e)
         {
-            // Falta enviarle campos del empleado a editar
-
-            FrmMantenimientoEmpleado reg_empleado = new FrmMantenimientoEmpleado();
-            reg_empleado.ShowDialog();
-        }
-
-        private void Empleado_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnEliminar_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comboBox1.Text == "Apellido")
-            {
-                this.txt_cli_buscar.MaxLength = 20;
-                this.txt_cli_buscar.Text = "";
-            }
-            if (comboBox1.Text == "Cedula")
-            {
-                this.txt_cli_buscar.Text = "";
-                this.txt_cli_buscar.MaxLength = 10;
-            }
-        }
-
-        private void txt_cli_buscar_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (this.comboBox1.Text == "Cedula" )
-            {
-                if (char.IsDigit(e.KeyChar) || char.IsControl(e.KeyChar))
-                {
-                    e.Handled = false;
-
-                }
-                else
-                    e.Handled = true;
-            }
-            if (this.comboBox1.Text == "Apellido")
-            {
-                if (char.IsLetter(e.KeyChar) || char.IsControl(e.KeyChar))
-                {
-                    e.Handled = false;
-
-                }
-                else
-                    e.Handled = true;
-
-
-            }
-
+            bool nuevo = e == null;
+            FrmEdicion f = new FrmEdicion(nuevo ? "Nuevo empleado" : "Editar empleado");
+            f.Texto("cedula", "Cédula", 10, e?["cedula_empl"], obligatorio: true, patron: @"^\d{10}$",
+                    mensajePatron: "La cédula debe tener 10 dígitos.", soloLectura: !nuevo);
+            f.Texto("nombre", "Nombre", 20, e?["nombre_empl"], obligatorio: true);
+            f.Texto("apellido", "Apellido", 20, e?["apellido_empl"], obligatorio: true);
+            f.Texto("telefono", "Teléfono", 15, e?["telefono_empl"], patron: @"^\d{7,15}$",
+                    mensajePatron: "El teléfono solo puede tener números (7 a 15).");
+            f.Texto("direccion", "Dirección", 50, e?["direccion_empl"]);
+            f.Guardar = v => nuevo
+                ? NEmpleado.Insertar(v.Texto("cedula"), v.Texto("nombre"), v.Texto("apellido"), v.Texto("telefono"), v.Texto("direccion"))
+                : NEmpleado.Editar(v.Texto("cedula"), v.Texto("nombre"), v.Texto("apellido"), v.Texto("telefono"), v.Texto("direccion"));
+            return f.ShowDialog(this) == DialogResult.OK;
         }
     }
 }

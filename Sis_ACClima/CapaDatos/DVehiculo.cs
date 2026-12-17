@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using System.Data;
-using MySql.Data.MySqlClient;
+using Microsoft.Data.SqlClient;
 
 
 namespace CapaDatos
@@ -65,7 +65,7 @@ namespace CapaDatos
         public string Insertar(DVehiculo Vehiculo)
         {
             string rpta = "";
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //codigo
@@ -73,42 +73,42 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //Establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spinsertar_vehiculo";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParPlacaVeh = new MySqlParameter();
+                SqlParameter ParPlacaVeh = new SqlParameter();
                 ParPlacaVeh.ParameterName = "@placa_veh";
-                ParPlacaVeh.MySqlDbType = MySqlDbType.VarChar;
+                ParPlacaVeh.SqlDbType = SqlDbType.VarChar;
                 ParPlacaVeh.Size = 7;
                 ParPlacaVeh.Value = Vehiculo.PlacaVeh;
                 SqlCmd.Parameters.Add(ParPlacaVeh);
 
-                MySqlParameter ParNChasis = new MySqlParameter();
+                SqlParameter ParNChasis = new SqlParameter();
                 ParNChasis.ParameterName = "@num_chasis";
-                ParNChasis.MySqlDbType = MySqlDbType.VarChar;
+                ParNChasis.SqlDbType = SqlDbType.VarChar;
                 ParNChasis.Size = 17;
                 ParNChasis.Value = Vehiculo.NChasis;
                 SqlCmd.Parameters.Add(ParNChasis);
 
-                MySqlParameter ParMarca = new MySqlParameter();
+                SqlParameter ParMarca = new SqlParameter();
                 ParMarca.ParameterName = "@marca";
-                ParMarca.MySqlDbType = MySqlDbType.VarChar;
+                ParMarca.SqlDbType = SqlDbType.VarChar;
                 ParMarca.Size = 10;
                 ParMarca.Value = Vehiculo.Marca;
                 SqlCmd.Parameters.Add(ParMarca);
 
-                MySqlParameter ParModelo = new MySqlParameter();
+                SqlParameter ParModelo = new SqlParameter();
                 ParModelo.ParameterName = "@modelo";
-                ParModelo.MySqlDbType = MySqlDbType.VarChar;
+                ParModelo.SqlDbType = SqlDbType.VarChar;
                 ParModelo.Size = 10;
                 ParModelo.Value = Vehiculo.Modelo;
                 SqlCmd.Parameters.Add(ParModelo);
 
-                MySqlParameter ParIdCliente = new MySqlParameter();
+                SqlParameter ParIdCliente = new SqlParameter();
                 ParIdCliente.ParameterName = "@idcliente";
-                ParIdCliente.MySqlDbType = MySqlDbType.Int32;
+                ParIdCliente.SqlDbType = SqlDbType.Int;
                 ParIdCliente.Value = Vehiculo.IdCliente;
                 SqlCmd.Parameters.Add(ParIdCliente);
 
@@ -133,7 +133,7 @@ namespace CapaDatos
         public string Editar(DVehiculo Vehiculo)
         {
             string rpta = "";
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //codigo
@@ -141,42 +141,42 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //Establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speditar_vehiculo";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParPlacaVeh = new MySqlParameter();
+                SqlParameter ParPlacaVeh = new SqlParameter();
                 ParPlacaVeh.ParameterName = "@placa_veh";
-                ParPlacaVeh.MySqlDbType = MySqlDbType.VarChar;
+                ParPlacaVeh.SqlDbType = SqlDbType.VarChar;
                 ParPlacaVeh.Size = 7;
                 ParPlacaVeh.Value = Vehiculo.PlacaVeh;
                 SqlCmd.Parameters.Add(ParPlacaVeh);
 
-                MySqlParameter ParNChasis = new MySqlParameter();
+                SqlParameter ParNChasis = new SqlParameter();
                 ParNChasis.ParameterName = "@num_chasis";
-                ParNChasis.MySqlDbType = MySqlDbType.VarChar;
+                ParNChasis.SqlDbType = SqlDbType.VarChar;
                 ParNChasis.Size = 17;
                 ParNChasis.Value = Vehiculo.NChasis;
                 SqlCmd.Parameters.Add(ParNChasis);
 
-                MySqlParameter ParMarca = new MySqlParameter();
+                SqlParameter ParMarca = new SqlParameter();
                 ParMarca.ParameterName = "@marca";
-                ParMarca.MySqlDbType = MySqlDbType.VarChar;
+                ParMarca.SqlDbType = SqlDbType.VarChar;
                 ParMarca.Size = 10;
                 ParMarca.Value = Vehiculo.Marca;
                 SqlCmd.Parameters.Add(ParMarca);
 
-                MySqlParameter ParModelo = new MySqlParameter();
+                SqlParameter ParModelo = new SqlParameter();
                 ParModelo.ParameterName = "@modelo";
-                ParModelo.MySqlDbType = MySqlDbType.VarChar;
+                ParModelo.SqlDbType = SqlDbType.VarChar;
                 ParModelo.Size = 10;
                 ParModelo.Value = Vehiculo.Modelo;
                 SqlCmd.Parameters.Add(ParModelo);
 
-                MySqlParameter ParIdCliente = new MySqlParameter();
+                SqlParameter ParIdCliente = new SqlParameter();
                 ParIdCliente.ParameterName = "@idcliente";
-                ParIdCliente.MySqlDbType = MySqlDbType.Int32;
+                ParIdCliente.SqlDbType = SqlDbType.Int;
                 ParIdCliente.Value = Vehiculo.IdCliente;
                 SqlCmd.Parameters.Add(ParIdCliente);
 
@@ -202,7 +202,7 @@ namespace CapaDatos
         public string Eliminar(DVehiculo Vehiculo)
         {
             string rpta = "";
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //codigo
@@ -210,14 +210,14 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //Establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speliminar_vehiculo";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParPlacaVeh = new MySqlParameter();
+                SqlParameter ParPlacaVeh = new SqlParameter();
                 ParPlacaVeh.ParameterName = "@placa_veh";
-                ParPlacaVeh.MySqlDbType = MySqlDbType.VarChar;
+                ParPlacaVeh.SqlDbType = SqlDbType.VarChar;
                 ParPlacaVeh.Size = 7;
                 ParPlacaVeh.Value = Vehiculo.PlacaVeh;
                 SqlCmd.Parameters.Add(ParPlacaVeh);
@@ -240,16 +240,16 @@ namespace CapaDatos
         public DataTable Mostrar()
         {
             DataTable DtResultado = new DataTable("vehiculo");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spmostrar_vehiculo";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -261,49 +261,56 @@ namespace CapaDatos
         public DataTable BuscarPlaca(DVehiculo Vehiculo)
         {
             DataTable DtResultado = new DataTable("vehiculo");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_vehiculo_placa";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Vehiculo.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
             return DtResultado;
         }
 
+        //Método BuscarCliente: por nombre o número de documento del dueño
+        public static DataTable BuscarCliente(string textoBuscar)
+        {
+            return Procedimiento.Consultar("spbuscar_vehiculo_cliente",
+                Procedimiento.Entrada("@textobuscar", SqlDbType.VarChar, textoBuscar, 50));
+        }
+
         public DataTable BuscarChasis(DVehiculo Vehiculo)
         {
             DataTable DtResultado = new DataTable("vehiculo");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_vehiculo_chasis";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Vehiculo.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -313,22 +320,22 @@ namespace CapaDatos
         public DataTable BuscarCedula(DVehiculo Vehiculo)
         {
             DataTable DtResultado = new DataTable("vehiculo");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_vehiculo_cedula";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.Int32;
+                ParTextoBuscar.SqlDbType = SqlDbType.Int;
                 ParTextoBuscar.Value = Vehiculo.IdCliente;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }

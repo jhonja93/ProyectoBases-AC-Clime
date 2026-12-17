@@ -1,136 +1,75 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using CapaNegocio;
 
 namespace CapaPresentacion
 {
-    public partial class FrmVehiculo : Form
+    /// <summary>Catálogo de vehículos. Desde aquí se puede abrir una orden de trabajo.</summary>
+    public class FrmVehiculo : FrmCatalogo
     {
-        public FrmVehiculo()
+        /// <summary>Placa ecuatoriana: 3 letras y 3 o 4 números, con o sin guion.</summary>
+        public const string PatronPlaca = @"^[A-Z]{3}-?\d{3,4}$";
+
+        public FrmVehiculo() : base("Vehículos", "Placa", "Cliente", "Chasis")
         {
-            InitializeComponent();
-            //this.btnOrdenTrabajo.Enabled = false;
+            panelBotones.Controls.Add(Ui.Boton("Nueva orden", (s, e) => ConFila(NuevaOrden), 110));
         }
 
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
-        {
+        protected override DataTable Mostrar() => NVehiculo.Mostrar();
 
+        protected override DataTable Buscar(string criterio, string texto) => criterio switch
+        {
+            "Cliente" => NVehiculo.BuscarCliente(texto),
+            "Chasis" => NVehiculo.BuscarChasis(texto),
+            _ => NVehiculo.BuscarPlaca(texto.ToUpperInvariant()),
+        };
+
+        protected override void ConfigurarColumnas(DataGridView g) => Ui.Columnas(g, new Dictionary<string, string>
+        {
+            ["placa_veh"] = "Placa", ["marca_veh"] = "Marca", ["modelo_veh"] = "Modelo",
+            ["num_chasis"] = "Chasis", ["cliente"] = "Cliente",
+        });
+
+        protected override bool Nuevo() => Abrir(null);
+        protected override bool Editar(DataRow fila) => Abrir(fila);
+        protected override string Eliminar(DataRow fila) => NVehiculo.Eliminar((string)fila["placa_veh"]);
+        protected override string Describir(DataRow fila) => "el vehículo " + fila["placa_veh"];
+
+        public static DataTable Clientes()
+        {
+            DataTable t = NCliente.Mostrar();
+            t?.Columns.Add("nombre_completo", typeof(string), "apellido_cli + ' ' + nombre_cli + ' (' + numero_documento + ')'");
+            if (t != null) t.DefaultView.Sort = "nombre_completo";
+            return t?.DefaultView.ToTable();
         }
 
-        private void Busqueda_vehiculo_Load(object sender, EventArgs e)
+        private bool Abrir(DataRow v)
         {
+            bool nuevo = v == null;
+            DataTable clientes = Ui.Verificar(Clientes());
+            if (clientes == null) return false;
 
+            FrmEdicion f = new FrmEdicion(nuevo ? "Nuevo vehículo" : "Editar vehículo");
+            TextBox placa = f.Texto("placa", "Placa", 8, v?["placa_veh"], obligatorio: true, patron: PatronPlaca,
+                                    mensajePatron: "Placa no válida (ej. GBA-1234).", soloLectura: !nuevo);
+            placa.CharacterCasing = CharacterCasing.Upper;
+            f.Texto("marca", "Marca", 10, v?["marca_veh"], obligatorio: true);
+            f.Texto("modelo", "Modelo", 10, v?["modelo_veh"], obligatorio: true);
+            TextBox chasis = f.Texto("chasis", "Chasis (VIN)", 17, v?["num_chasis"], patron: @"^[A-HJ-NPR-Z0-9]{17}$",
+                                     mensajePatron: "El chasis (VIN) tiene 17 letras y números.");
+            chasis.CharacterCasing = CharacterCasing.Upper;
+            f.Lista("cliente", "Dueño", clientes, "id_cliente", "nombre_completo", v?["idCliente1"]);
+            f.Guardar = d => nuevo
+                ? NVehiculo.Insertar(d.Texto("placa"), d.Texto("chasis"), d.Texto("marca"), d.Texto("modelo"), (int)d.Valor("cliente"))
+                : NVehiculo.Editar(d.Texto("placa"), d.Texto("chasis"), d.Texto("marca"), d.Texto("modelo"), (int)d.Valor("cliente"));
+            return f.ShowDialog(this) == DialogResult.OK;
         }
 
-        private void btnOrdenTrabajo_Click(object sender, EventArgs e)
+        private void NuevaOrden(DataRow v)
         {
-            new FrmOrdenTrabajo().ShowDialog();
-        }
-
-        private void txtBuscar_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtBuscar_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (this.comboBox1.Text == "Num. Documento" || this.comboBox1.Text == "Chasis")
-            {
-                if (char.IsDigit(e.KeyChar) || char.IsControl(e.KeyChar))
-                {
-                    e.Handled = false;
-
-                }
-                else
-                    e.Handled = true;
-            }
-                if (this.comboBox1.Text == "Apellido")
-            {
-                            if (char.IsLetter(e.KeyChar)||char.IsControl(e.KeyChar)) {
-                                e.Handled = false;
-
-                            }
-                            else
-                                e.Handled=true;
-
-                           
-            }
-        }
-        private bool isValid(string campo)
-        {
-            if (campo.Equals("placa"))
-            {
-                return RegExp(@"[a-zA-Z]{3}[0-9]{3,4}", txtBuscar.Text);
-            }
-            return false;
-        }
-        private bool RegExp(string re, string text)
-        {
-            Regex regex = new Regex(re);
-            if (regex.IsMatch(text))
-                return true;
-            return false;
-
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (comboBox1.Text == "Placa") {
-                this.txtBuscar.Text = "";
-                this.txtBuscar.MaxLength = 7;
-            }
-                
-                if (comboBox1.Text == "Num. Documento") {
-                    this.txtBuscar.Text = "";
-                    this.txtBuscar.MaxLength = 10;
-                }
-                
-                if (comboBox1.Text == "Chasis") {
-                    this.txtBuscar.Text = "";
-                    this.txtBuscar.MaxLength = 13;
-                }
-               
-                if (comboBox1.Text == "Apellido") {
-                    this.txtBuscar.MaxLength = 20;
-                    this.txtBuscar.Text = "";
-                }
-                
-        }
-        private void MensajeError(string mensaje)
-        {
-            MessageBox.Show(mensaje, "AC-Clima", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-
-        private void MensajeOk(string mensaje)
-        {
-            MessageBox.Show(mensaje, "AC-Clima", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void txtBuscar_Leave(object sender, EventArgs e)
-        {
-            if (comboBox1.Text == "Placa")
-            {
-                if (!isValid("placa"))
-                {
-                    MensajeError("Placa incorrecta");
-                    //errorIcon.Icon = Properties.Resources.error;
-                    //errorIcon.SetError(txtCorreo, "Correo Invalido");
-                }
-                else
-                {
-                    MensajeOk("Placa ok");
-                    //errorIcon.Icon = Properties.Resources.Ok;
-                    //errorIcon.SetError(txtCorreo, "Ok");
-                    //errorIcon.Dispose();
-                }
-            }
+            using (FrmDetalleOrden f = new FrmDetalleOrden(null, (string)v["placa_veh"]))
+                f.ShowDialog(this);
         }
     }
 }

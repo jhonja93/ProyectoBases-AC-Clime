@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using System.Data;
-using MySql.Data.MySqlClient;
+using Microsoft.Data.SqlClient;
 
 namespace CapaDatos
 {
@@ -71,7 +71,7 @@ namespace CapaDatos
 
             string rpta = "";
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 //abrir conexino
@@ -79,42 +79,42 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //definir el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spinsertar_empleado";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParCedulaEmpl = new MySqlParameter();
+                SqlParameter ParCedulaEmpl = new SqlParameter();
                 ParCedulaEmpl.ParameterName = "@cedula_empl";
-                ParCedulaEmpl.MySqlDbType = MySqlDbType.VarChar;
+                ParCedulaEmpl.SqlDbType = SqlDbType.VarChar;
                 ParCedulaEmpl.Size = 10;
                 ParCedulaEmpl.Value = Empleado.CedulaEmpl;
                 SqlCmd.Parameters.Add(ParCedulaEmpl);
 
-                MySqlParameter ParNombre = new MySqlParameter();
+                SqlParameter ParNombre = new SqlParameter();
                 ParNombre.ParameterName = "@nombre_empl";
-                ParNombre.MySqlDbType = MySqlDbType.VarChar;
+                ParNombre.SqlDbType = SqlDbType.VarChar;
                 ParNombre.Size = 20;
                 ParNombre.Value = Empleado.Nombre;
                 SqlCmd.Parameters.Add(ParNombre);
 
-                MySqlParameter ParApellido = new MySqlParameter();
+                SqlParameter ParApellido = new SqlParameter();
                 ParApellido.ParameterName = "@apellido_empl";
-                ParApellido.MySqlDbType = MySqlDbType.VarChar;
+                ParApellido.SqlDbType = SqlDbType.VarChar;
                 ParApellido.Size = 20;
                 ParApellido.Value = Empleado.Apellido;
                 SqlCmd.Parameters.Add(ParApellido);
 
-                MySqlParameter ParDireccion = new MySqlParameter();
+                SqlParameter ParDireccion = new SqlParameter();
                 ParDireccion.ParameterName = "@direccion_empl";
-                ParDireccion.MySqlDbType = MySqlDbType.VarChar;
+                ParDireccion.SqlDbType = SqlDbType.VarChar;
                 ParDireccion.Size = 50;
                 ParDireccion.Value = Empleado.Direccion;
                 SqlCmd.Parameters.Add(ParDireccion);
 
-                MySqlParameter ParTelefono = new MySqlParameter();
+                SqlParameter ParTelefono = new SqlParameter();
                 ParTelefono.ParameterName = "@telefono_empl";
-                ParTelefono.MySqlDbType = MySqlDbType.VarChar;
+                ParTelefono.SqlDbType = SqlDbType.VarChar;
                 ParTelefono.Size = 10;
                 ParTelefono.Value = Empleado.Telefono;
                 SqlCmd.Parameters.Add(ParTelefono);
@@ -137,48 +137,49 @@ namespace CapaDatos
         {
             string rpta = "";
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
                 SqlCon.Open();
 
                 //establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speditar_empleado";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParCedulaEmpl = new MySqlParameter();
+                SqlParameter ParCedulaEmpl = new SqlParameter();
                 ParCedulaEmpl.ParameterName = "@cedula_empl";
-                ParCedulaEmpl.MySqlDbType = MySqlDbType.Int32;
+                ParCedulaEmpl.SqlDbType = SqlDbType.VarChar;
+                ParCedulaEmpl.Size = 10;
                 ParCedulaEmpl.Value = Empleado.CedulaEmpl;
                 SqlCmd.Parameters.Add(ParCedulaEmpl);
 
-                MySqlParameter ParNombre = new MySqlParameter();
+                SqlParameter ParNombre = new SqlParameter();
                 ParNombre.ParameterName = "@nombre_empl";
-                ParNombre.MySqlDbType = MySqlDbType.VarChar;
+                ParNombre.SqlDbType = SqlDbType.VarChar;
                 ParNombre.Size = 20;
                 ParNombre.Value = Empleado.Nombre;
                 SqlCmd.Parameters.Add(ParNombre);
 
-                MySqlParameter ParApellido = new MySqlParameter();
+                SqlParameter ParApellido = new SqlParameter();
                 ParApellido.ParameterName = "@apellido_empl";
-                ParApellido.MySqlDbType = MySqlDbType.VarChar;
+                ParApellido.SqlDbType = SqlDbType.VarChar;
                 ParApellido.Size = 20;
                 ParApellido.Value = Empleado.Apellido;
                 SqlCmd.Parameters.Add(ParApellido);
 
-                MySqlParameter ParDireccion = new MySqlParameter();
+                SqlParameter ParDireccion = new SqlParameter();
                 ParDireccion.ParameterName = "@direccion_empl";
-                ParDireccion.MySqlDbType = MySqlDbType.VarChar;
+                ParDireccion.SqlDbType = SqlDbType.VarChar;
                 ParDireccion.Size = 50;
                 ParDireccion.Value = Empleado.Direccion;
                 SqlCmd.Parameters.Add(ParDireccion);
 
-                MySqlParameter ParTelefono = new MySqlParameter();
+                SqlParameter ParTelefono = new SqlParameter();
                 ParTelefono.ParameterName = "@telefono_empl";
-                ParTelefono.MySqlDbType = MySqlDbType.VarChar;
+                ParTelefono.SqlDbType = SqlDbType.VarChar;
                 ParTelefono.Size = 10;
                 ParTelefono.Value = Empleado.Telefono;
                 SqlCmd.Parameters.Add(ParTelefono);
@@ -201,21 +202,22 @@ namespace CapaDatos
         {
             string rpta = "";
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
                 SqlCon.Open();
 
                 //establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
-                SqlCmd.CommandText = "speditar_empleado";
+                SqlCmd.CommandText = "speliminar_empleado";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParCedulaEmpl = new MySqlParameter();
+                SqlParameter ParCedulaEmpl = new SqlParameter();
                 ParCedulaEmpl.ParameterName = "@cedula_empl";
-                ParCedulaEmpl.MySqlDbType = MySqlDbType.Int32;
+                ParCedulaEmpl.SqlDbType = SqlDbType.VarChar;
+                ParCedulaEmpl.Size = 10;
                 ParCedulaEmpl.Value = Empleado.CedulaEmpl;
                 SqlCmd.Parameters.Add(ParCedulaEmpl);
 
@@ -237,16 +239,16 @@ namespace CapaDatos
         {
             DataTable DtResultado = new DataTable("empleado");
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spmostrar_empleado";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -259,23 +261,23 @@ namespace CapaDatos
         public DataTable BuscarNombre(DEmpleado Empleado)
         {
             DataTable DtResultado = new DataTable("empleado");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_empleado_nombre";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Empleado.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -287,23 +289,23 @@ namespace CapaDatos
         public DataTable BuscarApellido(DEmpleado Empleado)
         {
             DataTable DtResultado = new DataTable("empleado");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_empleado_apellido";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Empleado.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -315,23 +317,23 @@ namespace CapaDatos
         public DataTable BuscarCedula(DEmpleado Empleado)
         {
             DataTable DtResultado = new DataTable("empleado");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_empleado_cedula";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Empleado.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }

@@ -67,7 +67,7 @@ namespace CapaNegocio
 
         //Método BuscarNum_Documento que llama al método BuscarMarca
         //de la clase DRepuesto de la CapaDatos
-        public static DataTable BuscarResponsable(string textobuscar)
+        public static DataTable BuscarMarca(string textobuscar)
         {
             DRepuesto Obj = new DRepuesto();
             Obj.TextoBuscar = textobuscar;

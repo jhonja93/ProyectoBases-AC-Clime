@@ -61,6 +61,12 @@ namespace CapaNegocio
             return Obj.BuscarChasis(Obj);
         }
 
+        //Busca por nombre o número de documento del dueño
+        public static DataTable BuscarCliente(string textobuscar)
+        {
+            return DVehiculo.BuscarCliente(textobuscar);
+        }
+
         public static DataTable BuscarCedula(int idCliente)
         {
             DVehiculo Obj = new DVehiculo();

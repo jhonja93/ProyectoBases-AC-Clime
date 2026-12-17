@@ -1,0 +1,12 @@
+# Compilación
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Archivos temporales de Visual Studio
+*~RF*.TMP
+
+# Configuración local (cadena de conexión propia)
+appsettings.local.json

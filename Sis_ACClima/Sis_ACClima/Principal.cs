@@ -1,98 +1,75 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-
-using CapaPresentacion;
 using CapaNegocio;
 
 namespace CapaPresentacion
 {
+    /// <summary>Menú principal: un botón por módulo y el estado de la conexión.</summary>
     public partial class Principal : Form
     {
         public Principal()
         {
             InitializeComponent();
-            this.MaximizeBox = false;
+
+            Agregar("Clientes", Properties.Resources.clientes1, () => new FrmCliente());
+            Agregar("Vehículos", Properties.Resources.vehiculo, () => new FrmVehiculo());
+            Agregar("Órdenes de trabajo", Properties.Resources.ordenTrabajo, () => new FrmOrdenTrabajo());
+            Agregar("Repuestos", Properties.Resources.repuestos, () => new FrmRepuesto());
+            Agregar("Servicios", Properties.Resources.icono_llena_formulario, () => new FrmServicio());
+            Agregar("Proveedores", Properties.Resources.clients2, () => new FrmProveedor());
+            Agregar("Empleados", Properties.Resources.trabajador, () => new FrmEmpleado());
+            Agregar("Facturas", Properties.Resources.factura12, () => new FrmFactura());
+            Agregar("Reportes", Properties.Resources.reporte, () => new Reportes());
         }
 
-        private void btn_cliente_Click(object sender, EventArgs e)
+        private void Agregar(string texto, Image imagen, Func<Form> crear)
         {
-            FrmCliente cliente = new FrmCliente();
-            this.Hide();
-            cliente.ShowDialog();
-            this.Show();
-        }
-
-        private void btn_repuestos_Click(object sender, EventArgs e)
-        {
-            FrmRepuesto repuesto = new FrmRepuesto();
-            this.Hide();
-            repuesto.ShowDialog();
-            this.Show();
-        }
-
-        private void btn_empleado_Click(object sender, EventArgs e)
-        {
-            FrmEmpleado empleado = new FrmEmpleado();
-            this.Hide();
-            empleado.ShowDialog();
-            this.Show();
-        }
-
-        private void btn_vehiculo_Click(object sender, EventArgs e)
-        {
-            FrmVehiculo buscar_vehiculo = new FrmVehiculo();
-            this.Hide();
-            buscar_vehiculo.ShowDialog();
-            this.Show();
-        }
-
-        private void btn_factura_Click(object sender, EventArgs e)
-        {
-            Factura factura = new Factura();
-            this.Hide();
-            factura.ShowDialog();
-            this.Show();
-        }
-
-        private void btn_reportes_Click(object sender, EventArgs e)
-        {
-            Reportes reporte = new Reportes();
-            this.Hide();
-            reporte.ShowDialog();
-            this.Show();
+            Button b = new Button
+            {
+                Text = texto,
+                Image = new Bitmap(imagen, new Size(72, 72 * imagen.Height / imagen.Width)),
+                TextImageRelation = TextImageRelation.ImageAboveText,
+                TextAlign = ContentAlignment.BottomCenter,
+                Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+                BackColor = Color.White,
+                FlatStyle = FlatStyle.Flat,
+                Dock = DockStyle.Fill,
+                Margin = new Padding(8),
+                Cursor = Cursors.Hand,
+            };
+            b.FlatAppearance.BorderColor = Color.FromArgb(200, 180, 150);
+            b.FlatAppearance.MouseOverBackColor = Color.FromArgb(250, 244, 232);
+            b.Click += (s, e) =>
+            {
+                using (Form f = crear())
+                {
+                    Hide();
+                    f.ShowDialog();
+                    Show();
+                }
+            };
+            grilla.Controls.Add(b);
         }
 
         private void Principal_Load(object sender, EventArgs e)
         {
-            Class1 conexion = new Class1();
-
-            if (conexion.estadoConexion() == "")
+            string error = new Class1().estadoConexion();
+            if (error == "")
             {
-                MessageBox.Show("Conectado correctamente", "Conexión con la Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.lblconexion.Text = "Conectado";
-                this.lblconexion.ForeColor = System.Drawing.Color.Green;
+                lblconexion.Text = "● Conectado a la base de datos";
+                lblconexion.ForeColor = Color.DarkGreen;
+                return;
             }
-            else
-            {
-                MessageBox.Show("No se pudo establecer conexión con la Base de Datos\n\n" + conexion.estadoConexion(), "Conexión con la Base de Datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Close();
-                this.lblconexion.Text = "Desconectado";
-                this.lblconexion.ForeColor = System.Drawing.Color.Red;
-            }
-               
-            
-        }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
+            lblconexion.Text = "● Sin conexión";
+            lblconexion.ForeColor = Color.Firebrick;
+            MessageBox.Show(
+                "No se pudo establecer conexión con la base de datos.\n\n" + error +
+                "\n\nRevise la cadena de conexión en appsettings.json (o la variable AC_CLIMA_CONEXION) " +
+                "y que la base se haya creado con database\\crear_base.ps1.",
+                "Conexión con la base de datos", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            grilla.Enabled = false;
         }
     }
 }

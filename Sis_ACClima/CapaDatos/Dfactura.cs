@@ -1,73 +1,51 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using System.Data;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
+using P = CapaDatos.Procedimiento;
 
 namespace CapaDatos
 {
+    /// <summary>
+    /// Facturas y cotizaciones. Se generan a partir de una orden de trabajo:
+    /// el subtotal sale de sus repuestos y servicios (ver spgenerar_factura).
+    /// </summary>
     public class DFactura
     {
-        private string _CodigoFactura;
-        private DateTime _FechaEmision;
-        private float _Iva;
-        private float _Subtotal;
-        private float _Total;
-        private string _IdOrdenTrabajo;
-        private Int32 _EsCotizacion;
-        private String _TextoBuscar;
-
-        public String TextoBuscar
+        /// <summary>Genera la factura o cotización. Devuelve "OK" y deja el código en <paramref name="codigo"/>.</summary>
+        public static string Generar(string idOrden, bool esCotizacion, double porcentajeIva, out string codigo)
         {
-            get { return _TextoBuscar; }
-            set { _TextoBuscar = value; }
+            SqlParameter salida = P.Salida("@codigo", SqlDbType.VarChar, 10);
+            string rpta = P.Ejecutar("spgenerar_factura", salida,
+                P.Entrada("@idorden", SqlDbType.VarChar, idOrden, 15),
+                P.Entrada("@es_cotizacion", SqlDbType.Int, esCotizacion ? 1 : 0),
+                P.Entrada("@porcentaje_iva", SqlDbType.Float, porcentajeIva));
+            codigo = rpta == "OK" ? Convert.ToString(salida.Value) : null;
+            return rpta;
         }
 
-
-        public Int32 EsCotizacion
+        public static string Eliminar(string codigo)
         {
-            get { return _EsCotizacion; }
-            set { _EsCotizacion = value; }
-        }
-        public string IdOrdenTrabajo
-        {
-            get { return _IdOrdenTrabajo; }
-            set { _IdOrdenTrabajo = value; }
-        }
-        public float Total
-        {
-            get { return _Total; }
-            set { _Total = value; }
-        }
-        public float Subtotal
-        {
-            get { return _Subtotal; }
-            set { _Subtotal = value; }
-        }
-        public float Iva
-        {
-            get { return _Iva; }
-            set { _Iva = value; }
-        }
-        public DateTime FechaEmision
-        {
-            get { return _FechaEmision; }
-            set { _FechaEmision = value; }
-        }
-        public string CodigoFactura
-        {
-            get { return _CodigoFactura; }
-            set { _CodigoFactura = value; }
+            return P.Ejecutar("speliminar_factura", P.Entrada("@codigo", SqlDbType.VarChar, codigo, 10));
         }
 
-        //metodo insertar factura
+        public static DataTable Mostrar()
+        {
+            return P.Consultar("spmostrar_factura");
+        }
 
-        //metodo editar factura
-        //metodo eliminar factura
-        //metodo buscar factura
+        public static DataTable BuscarCodigo(string codigo)
+        {
+            return P.Consultar("spbuscar_factura_codigo", P.Entrada("@textobuscar", SqlDbType.VarChar, codigo, 10));
+        }
 
+        public static DataTable BuscarCliente(string texto)
+        {
+            return P.Consultar("spbuscar_factura_cliente", P.Entrada("@textobuscar", SqlDbType.VarChar, texto, 50));
+        }
+
+        public static DataTable Detalle(string codigo)
+        {
+            return P.Consultar("spmostrar_factura_detalle", P.Entrada("@codigo", SqlDbType.VarChar, codigo, 10));
+        }
     }
 }

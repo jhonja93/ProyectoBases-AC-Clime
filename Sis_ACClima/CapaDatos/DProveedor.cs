@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 using System.Data;
-using MySql.Data.MySqlClient;
+using Microsoft.Data.SqlClient;
 
 namespace CapaDatos
 {
@@ -76,7 +76,7 @@ namespace CapaDatos
         {
             string rpta = "";
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
 
             try {
                 //abrir conexion
@@ -84,43 +84,43 @@ namespace CapaDatos
                 SqlCon.Open();
 
                 //definir el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spinsertar_proveedor";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
                 //parametros a enviarse con el comando, dependen del procedure creado en la base, se crea una nueva instancia
-                //de MySqlParameter por cada parametro del procedure
-                MySqlParameter ParIdProveedor = new MySqlParameter();
+                //de SqlParameter por cada parametro del procedure
+                SqlParameter ParIdProveedor = new SqlParameter();
                 ParIdProveedor.ParameterName = "@idproveedor";
-                ParIdProveedor.MySqlDbType = MySqlDbType.Int32;
+                ParIdProveedor.SqlDbType = SqlDbType.Int;
                 ParIdProveedor.Direction = ParameterDirection.Output;
                 SqlCmd.Parameters.Add(ParIdProveedor);
 
-                MySqlParameter ParNombreProv = new MySqlParameter();
+                SqlParameter ParNombreProv = new SqlParameter();
                 ParNombreProv.ParameterName = "@nombreprov";
-                ParNombreProv.MySqlDbType = MySqlDbType.VarChar;
+                ParNombreProv.SqlDbType = SqlDbType.VarChar;
                 ParNombreProv.Size = 15;
                 ParNombreProv.Value = Proveedor.NombreProveedor;
                 SqlCmd.Parameters.Add(ParNombreProv);
 
-                MySqlParameter ParResponsable = new MySqlParameter();
+                SqlParameter ParResponsable = new SqlParameter();
                 ParResponsable.ParameterName = "@responsable";
-                ParResponsable.MySqlDbType = MySqlDbType.VarChar;
-                ParResponsable.Size = 15;
+                ParResponsable.SqlDbType = SqlDbType.VarChar;
+                ParResponsable.Size = 25;
                 ParResponsable.Value = Proveedor.Responsable;
                 SqlCmd.Parameters.Add(ParResponsable);
 
-                MySqlParameter ParTelefonoProv = new MySqlParameter();
+                SqlParameter ParTelefonoProv = new SqlParameter();
                 ParTelefonoProv.ParameterName = "@telefonoprov";
-                ParTelefonoProv.MySqlDbType = MySqlDbType.VarChar;
+                ParTelefonoProv.SqlDbType = SqlDbType.VarChar;
                 ParTelefonoProv.Size = 12;
-                ParResponsable.Value = Proveedor.TelefonoProv;
-                SqlCmd.Parameters.Add(ParResponsable);
+                ParTelefonoProv.Value = Proveedor.TelefonoProv;
+                SqlCmd.Parameters.Add(ParTelefonoProv);
 
-                MySqlParameter ParDireccionProv = new MySqlParameter();
+                SqlParameter ParDireccionProv = new SqlParameter();
                 ParDireccionProv.ParameterName = "@direccionprov";
-                ParDireccionProv.MySqlDbType = MySqlDbType.VarChar;
+                ParDireccionProv.SqlDbType = SqlDbType.VarChar;
                 ParDireccionProv.Size = 50;
                 ParDireccionProv.Value = Proveedor.DireccionProv;
                 SqlCmd.Parameters.Add(ParDireccionProv);
@@ -143,47 +143,48 @@ namespace CapaDatos
         public string Editar(DProveedor Proveedor) {
             string rpta = "";
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try { 
                 SqlCon.ConnectionString = Conexion.conexion;
                 SqlCon.Open();
 
                 //establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speditar_proveedor";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
                 //se establecen los parametros a enviarse en el comando
-                MySqlParameter ParIdProveedor = new MySqlParameter();
+                SqlParameter ParIdProveedor = new SqlParameter();
                 ParIdProveedor.ParameterName = "@idproveedor";
-                ParIdProveedor.MySqlDbType = MySqlDbType.Int32;
+                ParIdProveedor.SqlDbType = SqlDbType.Int;
                 ParIdProveedor.Value = Proveedor.IdProveedor;
                 SqlCmd.Parameters.Add(ParIdProveedor);
 
-                MySqlParameter ParNombreProv = new MySqlParameter();
-                ParNombreProv.MySqlDbType = MySqlDbType.VarChar;
+                SqlParameter ParNombreProv = new SqlParameter();
+                ParNombreProv.ParameterName = "@nombreprov";
+                ParNombreProv.SqlDbType = SqlDbType.VarChar;
                 ParNombreProv.Size = 15;
                 ParNombreProv.Value = Proveedor.NombreProveedor;
                 SqlCmd.Parameters.Add(ParNombreProv);
 
-                MySqlParameter ParResponsable = new MySqlParameter();
+                SqlParameter ParResponsable = new SqlParameter();
                 ParResponsable.ParameterName = "@responsable";
-                ParResponsable.MySqlDbType = MySqlDbType.VarChar;
-                ParResponsable.Size = 15;
+                ParResponsable.SqlDbType = SqlDbType.VarChar;
+                ParResponsable.Size = 25;
                 ParResponsable.Value = Proveedor.Responsable;
                 SqlCmd.Parameters.Add(ParResponsable);
 
-                MySqlParameter ParTelefonoProv = new MySqlParameter();
+                SqlParameter ParTelefonoProv = new SqlParameter();
                 ParTelefonoProv.ParameterName = "@telefonoprov";
-                ParTelefonoProv.MySqlDbType = MySqlDbType.VarChar;
+                ParTelefonoProv.SqlDbType = SqlDbType.VarChar;
                 ParTelefonoProv.Size = 12;
-                ParResponsable.Value = Proveedor.TelefonoProv;
-                SqlCmd.Parameters.Add(ParResponsable);
+                ParTelefonoProv.Value = Proveedor.TelefonoProv;
+                SqlCmd.Parameters.Add(ParTelefonoProv);
 
-                MySqlParameter ParDireccionProv = new MySqlParameter();
+                SqlParameter ParDireccionProv = new SqlParameter();
                 ParDireccionProv.ParameterName = "@direccionprov";
-                ParDireccionProv.MySqlDbType = MySqlDbType.VarChar;
+                ParDireccionProv.SqlDbType = SqlDbType.VarChar;
                 ParDireccionProv.Size = 50;
                 ParDireccionProv.Value = Proveedor.DireccionProv;
                 SqlCmd.Parameters.Add(ParDireccionProv);
@@ -206,22 +207,22 @@ namespace CapaDatos
         public string Eliminar(DProveedor Proveedor) {
             string rpta = "";
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
                 SqlCon.Open();
 
                 //establecer el comando
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "speliminar_proveedor";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
                 //se establecen los parametros a enviarse en el comando
-                MySqlParameter ParIdProveedor = new MySqlParameter();
+                SqlParameter ParIdProveedor = new SqlParameter();
                 ParIdProveedor.ParameterName = "@idproveedor";
-                ParIdProveedor.MySqlDbType = MySqlDbType.Int32;
+                ParIdProveedor.SqlDbType = SqlDbType.Int;
                 ParIdProveedor.Value = Proveedor.IdProveedor;
                 SqlCmd.Parameters.Add(ParIdProveedor);
 
@@ -246,15 +247,15 @@ namespace CapaDatos
         {
             DataTable DtResultado = new DataTable("proveedor");
 
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spmostrar_proveedor";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -266,23 +267,23 @@ namespace CapaDatos
         public DataTable BuscarNombre(DProveedor Proveedor)
         {
             DataTable DtResultado = new DataTable("proveedor");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_proveedor";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Proveedor.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
@@ -294,23 +295,23 @@ namespace CapaDatos
         public DataTable BuscarResponsable(DProveedor Proveedor)
         {
             DataTable DtResultado = new DataTable("proveedor");
-            MySqlConnection SqlCon = new MySqlConnection();
+            SqlConnection SqlCon = new SqlConnection();
             try
             {
                 SqlCon.ConnectionString = Conexion.conexion;
-                MySqlCommand SqlCmd = new MySqlCommand();
+                SqlCommand SqlCmd = new SqlCommand();
                 SqlCmd.Connection = SqlCon;
                 SqlCmd.CommandText = "spbuscar_proveedor_responsable";
                 SqlCmd.CommandType = CommandType.StoredProcedure;
 
-                MySqlParameter ParTextoBuscar = new MySqlParameter();
+                SqlParameter ParTextoBuscar = new SqlParameter();
                 ParTextoBuscar.ParameterName = "@TextoBuscar";
-                ParTextoBuscar.MySqlDbType = MySqlDbType.VarChar;
+                ParTextoBuscar.SqlDbType = SqlDbType.VarChar;
                 ParTextoBuscar.Size = 50;
                 ParTextoBuscar.Value = Proveedor.TextoBuscar;
                 SqlCmd.Parameters.Add(ParTextoBuscar);
 
-                MySqlDataAdapter SqlDat = new MySqlDataAdapter(SqlCmd);
+                SqlDataAdapter SqlDat = new SqlDataAdapter(SqlCmd);
                 SqlDat.Fill(DtResultado);
             }
             catch { DtResultado = null; }
